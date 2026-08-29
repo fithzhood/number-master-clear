@@ -424,6 +424,7 @@ body.capacitor .app-header {
 
 .card:active { transform: scale(0.95); }
 
+La faccia della carta: la sua figura, su una tinta ricavata dal numero.
 .card {
     background-image: var(--figura, none),
         linear-gradient(160deg, hsl(var(--tinta, 220) 44% 27%), hsl(var(--tinta, 220) 40% 15%));

@@ -1,8 +1,12 @@
 /*==================================================
  SEZIONE 1: STATO DEL GIOCO E INIZIALIZZAZIONE
 ===================================================*/
-// Il mazzo: una carta per figura, sempre le stesse.
-const MAZZO_BASE = Array.from({ length: 61 }, (_, i) => i + 1);
+/* Le figure delle carte stanno in carte\1.png ... carte\61.png (libreria
+   `assets\00-fantasy-pixel-hd`). Ogni carta ha la sua, sempre la stessa,
+   ricavata dal suo id. */
+const FIGURE = 61;
+const MAZZO_BASE = Array.from({ length: FIGURE }, (_, i) => i + 1);
+const figuraDi = id => ((id - 1) % FIGURE + FIGURE) % FIGURE + 1;
 
 let gameState = {
     points: null,
@@ -204,9 +208,9 @@ function toggleCardCollection() {
 function createCardElement(card) {
     const div = document.createElement('div');
     div.className = 'card';
-    // ogni carta ha la sua figura, e sotto una tinta ricavata dal numero:
-    // due carte diverse non si somigliano nemmeno da lontano
-    div.style.setProperty('--figura', `url("carte/${card.id}.png")`);
+    // la figura della carta e la sua tinta: due carte diverse non si
+    // somigliano nemmeno da lontano
+    div.style.setProperty('--figura', `url("carte/${figuraDi(card.id)}.png")`);
     div.style.setProperty('--tinta', (card.id * 47) % 360);
     div.innerHTML = `
         <div class="card-level">${card.level}</div>
