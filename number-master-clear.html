@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta name="theme-color" content="#0c101f">
+    <title>Number Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="number-master-clear.css?v=3">
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <div class="title-row">
+                <h1 id="appTitle" class="app-title"><span id="titleNumber">Number</span><em id="titleMaster">Master</em></h1>
+                <div id="pointsDisplayContainer" class="points-pill">
+                    <svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 9 L12 22 L3 9 Z" fill="currentColor"/></svg>
+                    <span id="pointsBalance">0</span>
+                </div>
+            </div>
+            <nav class="mode-switches">
+                <button id="gachaModeSwitch" class="mode-switch active">Gacha</button>
+                <button id="gameModeSwitch" class="mode-switch">Game</button>
+            </nav>
+        </header>
+
+        <main class="content">
+            <section id="gachaMode" class="mode active">
+                <div class="gacha-hero">
+                    <button id="pullButton" class="pull-button">
+                        <span class="pull-label">Pull Card</span>
+                        <span class="pull-cost">10 points</span>
+                    </button>
+                </div>
+                <div class="gacha-buttons">
+                    <button id="showCardsButton" class="ghost-button">Show Cards</button>
+                </div>
+                <div id="cardCollection" class="card-collection hidden"></div>
+                <button id="bottomHideCardsButton" class="ghost-button" style="display: none;">Hide Cards</button>
+                <div class="danger-zone">
+                    <button id="resetButton" class="reset-button">Reset Game</button>
+                </div>
+            </section>
+
+            <section id="gameMode" class="mode">
+                <div class="game-info">
+                    <div class="stat-card total">
+                        <span class="stat-label">Current</span>
+                        <span class="stat-value" id="currentTotal">0</span>
+                    </div>
+                    <div class="stat-divider" aria-hidden="true">→</div>
+                    <div class="stat-card target">
+                        <span class="stat-label">Target</span>
+                        <span class="stat-value" id="targetNumber">0</span>
+                    </div>
+                </div>
+                <div class="deck-info">Cards in play <span id="deckCount" class="deck-count">0/0/0</span></div>
+                <div class="player-hand">
+                    <div id="handCards" class="hand-cards"></div>
+                </div>
+                <div class="operation-buttons">
+                    <button id="addButton" class="op-button">+</button>
+                    <button id="subtractButton" class="op-button">−</button>
+                    <button id="multiplyButton" class="op-button">×</button>
+                    <button id="divideButton" class="op-button">÷</button>
+                </div>
+                <button id="checkWinButton" class="check-win-button">Check Win</button>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="number-master-clear.js?v=3"></script>
+</body>
+</html>

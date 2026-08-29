@@ -1,0 +1,501 @@
+/*==============================================
+ NUMBER MASTER — design scuro "gemma" per mobile
+===============================================*/
+:root {
+    --bg:          #0c101f;
+    --bg-glow-1:   #16204a;
+    --bg-glow-2:   #101a30;
+    --surface:     #151a2e;
+    --surface-2:   #1b2140;
+    --border:      #262e52;
+    --border-soft: #1e2544;
+    --text:        #eef1fb;
+    --text-muted:  #8b93b8;
+    --accent:      #7c9bff;   /* periwinkle come l'icona */
+    --accent-deep: #4f6ce0;
+    --cyan:        #5fd4e8;
+    --gold:        #e8c268;
+    --danger:      #e06c7a;
+    --green:       #66c795;
+
+    --radius-sm: 8px;
+    --radius:    14px;
+    --radius-lg: 20px;
+
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-pop:  0 10px 30px rgba(0, 0, 0, 0.5);
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Instrument Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background:
+        radial-gradient(90vw 50vh at 85% -10%, var(--bg-glow-1) 0%, transparent 60%),
+        radial-gradient(80vw 60vh at 0% 100%, var(--bg-glow-2) 0%, transparent 55%),
+        var(--bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+}
+
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+
+/*==============================================
+ STRUTTURA
+===============================================*/
+.app {
+    height: 100svh;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+/*==============================================
+ HEADER
+===============================================*/
+.app-header {
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 12px;
+}
+
+body.capacitor .app-header {
+    padding-top: calc(max(env(safe-area-inset-top, 0px), 14px) + 4px);
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.app-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    cursor: default;
+}
+
+.app-title em {
+    font-style: normal;
+    background: linear-gradient(120deg, var(--accent) 0%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.points-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    box-shadow: var(--shadow-card);
+}
+
+.points-pill .gem {
+    width: 13px;
+    height: 13px;
+    color: var(--gold);
+    filter: drop-shadow(0 0 6px rgba(232, 194, 104, 0.5));
+}
+
+.points-pill.bump { animation: bump 0.45s var(--ease-out); }
+@keyframes bump {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.18); box-shadow: 0 0 24px rgba(232, 194, 104, 0.35); }
+    100% { transform: scale(1); }
+}
+
+/* Tab di navigazione */
+.mode-switches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+}
+
+.mode-switch {
+    padding: 10px 0;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 0.2s, background 0.25s var(--ease-out), box-shadow 0.25s;
+}
+
+.mode-switch.active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent-deep) 0%, var(--accent) 100%);
+    box-shadow: 0 4px 14px rgba(79, 108, 224, 0.4);
+}
+
+/*==============================================
+ MODALITÀ
+===============================================*/
+.mode { display: none; }
+.mode.active {
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp 0.35s var(--ease-out);
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/*==============================================
+ GACHA MODE
+===============================================*/
+.gacha-hero {
+    padding: 26px 0 18px;
+}
+
+.pull-button {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 22px 0 18px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(150deg, var(--accent-deep) 0%, var(--accent) 55%, var(--cyan) 130%);
+    box-shadow: 0 12px 32px rgba(79, 108, 224, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 0.15s var(--ease-out), box-shadow 0.2s, filter 0.2s;
+}
+
+.pull-button:active {
+    transform: scale(0.97);
+    filter: brightness(0.92);
+}
+
+.pull-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: #fff;
+}
+
+.pull-cost {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.gacha-buttons { display: flex; flex-direction: column; }
+
+.ghost-button {
+    width: 100%;
+    padding: 13px 0;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.ghost-button:active { transform: scale(0.98); background: var(--surface-2); }
+.ghost-button.hidden { display: none; }
+
+.danger-zone {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-soft);
+    text-align: center;
+}
+
+.reset-button {
+    padding: 9px 22px;
+    border-radius: 999px;
+    color: var(--danger);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(224, 108, 122, 0.3);
+    transition: background 0.2s;
+}
+.reset-button:active { background: rgba(224, 108, 122, 0.12); }
+
+/* Collezione */
+.card-collection {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 4px 0 8px;
+}
+
+.card-collection.hidden { display: none; }
+
+/*==============================================
+ GAME MODE
+===============================================*/
+.game-info {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    padding: 18px 0 4px;
+}
+
+.stat-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 14px 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+}
+
+.stat-card.total { border-color: rgba(124, 155, 255, 0.45); }
+.stat-card.target { border-color: rgba(232, 194, 104, 0.4); }
+
+.stat-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.1rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-card.total .stat-value { color: var(--accent); }
+.stat-card.target .stat-value { color: var(--gold); }
+
+.stat-divider {
+    align-self: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.deck-info {
+    text-align: center;
+    padding: 12px 0 6px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.deck-count {
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.player-hand { padding: 8px 0; }
+
+.hand-cards {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    min-height: 110px;
+}
+
+#gameMode .card { width: 116px; }
+
+/* Operatori */
+.operation-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    padding: 16px 0;
+}
+
+.op-button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s var(--ease-out), box-shadow 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.op-button:active { transform: scale(0.92); }
+
+#addButton      { color: var(--green); }
+#subtractButton { color: var(--danger); }
+#multiplyButton { color: var(--accent); }
+#divideButton   { color: var(--gold); }
+
+.op-button.selected {
+    transform: scale(1.08);
+    color: #fff;
+    border-color: transparent;
+}
+#addButton.selected      { background: var(--green);  box-shadow: 0 0 22px rgba(102, 199, 149, 0.45); }
+#subtractButton.selected { background: var(--danger); box-shadow: 0 0 22px rgba(224, 108, 122, 0.45); }
+#multiplyButton.selected { background: var(--accent); box-shadow: 0 0 22px rgba(124, 155, 255, 0.45); }
+#divideButton.selected   { background: var(--gold);   box-shadow: 0 0 22px rgba(232, 194, 104, 0.45); color: #1a1714; }
+
+.check-win-button {
+    width: 100%;
+    padding: 16px 0;
+    margin-top: 6px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--gold) 0%, #d9a94e 100%);
+    color: #241c08;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    box-shadow: 0 8px 24px rgba(232, 194, 104, 0.25);
+    transition: transform 0.15s var(--ease-out), filter 0.2s;
+}
+
+.check-win-button:active { transform: scale(0.97); filter: brightness(0.92); }
+
+/*==============================================
+ CARTE
+===============================================*/
+.card {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s, border-color 0.2s;
+}
+
+.card:active { transform: scale(0.95); }
+
+.card {
+    background: linear-gradient(160deg,
+        hsl(var(--tinta, 220) 44% 27%), hsl(var(--tinta, 220) 40% 15%));
+}
+
+.card-level {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 2;
+    min-width: 24px;
+    padding: 3px 7px;
+    border-radius: 8px;
+    background: rgba(10, 13, 26, 0.78);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(124, 155, 255, 0.4);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.card-id {
+    position: absolute;
+    left: 8px;
+    bottom: 6px;
+    z-index: 2;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, .92);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .5);
+    font-variant-numeric: tabular-nums;
+}
+
+.card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 18px rgba(124, 155, 255, 0.4);
+}
+
+/*==============================================
+ TOAST
+===============================================*/
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 16px);
+    z-index: 10001;
+    max-width: 88vw;
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-pop);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.3s var(--ease-out), visibility 0.25s;
+}
+
+.toast.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* Schermi molto piccoli */
+@media (max-width: 350px) {
+    .card-collection { grid-template-columns: repeat(2, 1fr); }
+    #gameMode .card { width: 100px; }
+    .op-button { width: 52px; height: 52px; }
+}
