@@ -11,7 +11,7 @@ let gameState = {
     targetNumber: 0,
     hand: [],
     deck: [],
-        availableCardIds: MAZZO_BASE.slice(),
+    availableCardIds: MAZZO_BASE.slice(),
     movesPlayed: 0,
     isCollectionVisible: false,
     pullCounts: {} // Quante volte ogni ID è stato estratto
@@ -45,14 +45,14 @@ function showToast(message, duration = 2400) {
  SEZIONE 2: GESTIONE DEL SALVATAGGIO
 ===================================================*/
 function loadGameState() {
-        const savedState = localStorage.getItem('numberMasterClearState');
+    const savedState = localStorage.getItem('numberMasterClearState');
 
     if (savedState) {
         try {
             const loadedState = JSON.parse(savedState);
             const points = loadedState.points ?? 80;
 
-                        // Il mazzo resta quello che c'è già in memoria
+            // Il mazzo resta quello che c'è già in memoria
             const existingIds = gameState.availableCardIds || [];
 
             gameState = {
@@ -90,11 +90,11 @@ function saveGameState() {
         pullCounts: gameState.pullCounts
     };
 
-        localStorage.setItem('numberMasterClearState', JSON.stringify(stateToSave));
+    localStorage.setItem('numberMasterClearState', JSON.stringify(stateToSave));
 }
 
 function initializeNewGameState() {
-        // Il mazzo resta quello che c'è già in memoria
+    // Il mazzo resta quello che c'è già in memoria
     const existingIds = gameState.availableCardIds || [];
 
     gameState = {
@@ -121,7 +121,7 @@ function resetGameState() {
                                 'Are you sure you want to continue?');
 
     if (confirmReset) {
-                localStorage.removeItem('numberMasterClearState');
+        localStorage.removeItem('numberMasterClearState');
         initializeNewGameState();
         updateUI();
         switchMode('gacha');
@@ -183,11 +183,11 @@ function updateGameModeUI() {
     document.getElementById('targetNumber').textContent = gameState.targetNumber;
     document.getElementById('currentTotal').textContent = gameState.currentTotal;
 
-        // Formato: (mazzo + mano)/totale carte
+    // Formato: (mazzo + mano)/totale carte
     const cardsInPlay = gameState.deck.length + gameState.hand.length;
     const totalCards = gameState.cards.length;
 
-        document.getElementById('deckCount').textContent = `${cardsInPlay}/${totalCards}`;
+    document.getElementById('deckCount').textContent = `${cardsInPlay}/${totalCards}`;
 
     updateHandCards();
 }
@@ -204,8 +204,8 @@ function toggleCardCollection() {
 function createCardElement(card) {
     const div = document.createElement('div');
     div.className = 'card';
-        // la tinta viene dal numero: due carte diverse non si somigliano
-        div.style.setProperty('--tinta', (card.id * 47) % 360);
+    // la tinta viene dal numero: due carte diverse non si somigliano
+    div.style.setProperty('--tinta', (card.id * 47) % 360);
     div.innerHTML = `
         <div class="card-level">${card.level}</div>
         <div class="card-id">#${card.id}</div>
@@ -274,7 +274,7 @@ function generateCard() {
 
     return {
         id: id,
-                level: determineCardLevel()
+        level: determineCardLevel()
     };
 }
 
