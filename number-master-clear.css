@@ -425,8 +425,11 @@ body.capacitor .app-header {
 .card:active { transform: scale(0.95); }
 
 .card {
-    background: linear-gradient(160deg,
-        hsl(var(--tinta, 220) 44% 27%), hsl(var(--tinta, 220) 40% 15%));
+    background-image: var(--figura, none),
+        linear-gradient(160deg, hsl(var(--tinta, 220) 44% 27%), hsl(var(--tinta, 220) 40% 15%));
+    background-size: 86% auto, cover;
+    background-position: center 52%, center;
+    background-repeat: no-repeat, no-repeat;
 }
 
 .card-level {
@@ -447,17 +450,7 @@ body.capacitor .app-header {
     font-variant-numeric: tabular-nums;
 }
 
-.card-id {
-    position: absolute;
-    left: 8px;
-    bottom: 6px;
-    z-index: 2;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: rgba(255, 255, 255, .92);
-    text-shadow: 0 1px 6px rgba(0, 0, 0, .5);
-    font-variant-numeric: tabular-nums;
-}
+.card-id { display: none; }
 
 .card.selected {
     border-color: var(--accent);

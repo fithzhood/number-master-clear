@@ -1,8 +1,8 @@
 /*==================================================
  SEZIONE 1: STATO DEL GIOCO E INIZIALIZZAZIONE
 ===================================================*/
-// Il mazzo: sessanta numeri, sempre quelli.
-const MAZZO_BASE = Array.from({ length: 60 }, (_, i) => i + 1);
+// Il mazzo: una carta per figura, sempre le stesse.
+const MAZZO_BASE = Array.from({ length: 61 }, (_, i) => i + 1);
 
 let gameState = {
     points: null,
@@ -204,7 +204,9 @@ function toggleCardCollection() {
 function createCardElement(card) {
     const div = document.createElement('div');
     div.className = 'card';
-    // la tinta viene dal numero: due carte diverse non si somigliano
+    // ogni carta ha la sua figura, e sotto una tinta ricavata dal numero:
+    // due carte diverse non si somigliano nemmeno da lontano
+    div.style.setProperty('--figura', `url("carte/${card.id}.png")`);
     div.style.setProperty('--tinta', (card.id * 47) % 360);
     div.innerHTML = `
         <div class="card-level">${card.level}</div>
